@@ -10,7 +10,7 @@ const FILTERS = {
   query: {
     type: "string",
     maxLength: 80,
-    description: "Words that must all appear in the role title or team, such as \"data engineer\". Leave out for any role.",
+    description: "Words that must all appear in the role title, team, location or company, such as \"data engineer\" or \"London\". Leave out for any role.",
   },
   country: {
     type: "string",

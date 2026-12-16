@@ -3,26 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiring Radar Europe: who is hiring in European tech</title>
-<meta name="description" content="Search open roles at European tech companies, straight from their public job boards.">
+<title>Hiring Radar Europe — Open tech roles across 36 European companies</title>
+<meta name="description" content="Search open roles at European tech companies, straight from their public job boards, or ask the in-page AI assistant.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link visually-hidden" href="#main-content">Skip to open roles</a>
+
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><span class="dot"></span>Hiring Radar <span class="muted">Europe</span></a>
-    <p class="lead">Who is hiring in European tech, straight from <span id="company-count">36</span> companies' own job boards.</p>
-    <p class="snapshot" id="snapshot-note">Snapshot of <span id="job-count">0</span> open roles, taken <span id="snapshot-date">-</span>.</p>
+  <div class="wrap top-inner">
+    <div class="top-bar">
+      <h1 class="masthead-title">
+        <a class="brand" href="./">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="#8fe3be" stroke-width="2" opacity="0.55"/>
+            <circle cx="16" cy="16" r="7.5" fill="none" stroke="#8fe3be" stroke-width="2" opacity="0.85"/>
+            <circle cx="16" cy="16" r="3.2" fill="#f2b705"/>
+          </svg>
+          <span>Hiring Radar <span class="brand-region">Europe</span></span>
+        </a>
+      </h1>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#search">Roles</a>
+        <a href="#shortlist">Shortlist <span id="nav-shortlist-count" class="nav-count" aria-label="saved">0</span></a>
+        <a href="#companies">Companies</a>
+        <a href="#assistant" class="nav-ai">Ask AI</a>
+      </nav>
+    </div>
+
+    <div class="top-summary">
+      <p class="lead">Who is hiring in European tech, straight from <span id="company-count">36</span> companies' public job boards.</p>
+      <p class="snapshot" id="snapshot-note">Snapshot of <strong id="job-count">0</strong> open roles across <strong id="country-count">0</strong> countries (<strong id="remote-count">0</strong> remote), taken <time id="snapshot-date">-</time>.</p>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Ask Hiring Radar</h2>
-    <p>Ask in plain words who is hiring for what, and where. The assistant searches the roles, compares companies and teams, and can save roles to your shortlist. Other agentic websites can ask it too.</p>
-    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+<main id="main-content" class="wrap" tabindex="-1">
+  <div class="workspace">
+    <section id="search" class="panel search-panel" aria-labelledby="search-h">
+      <div class="section-head">
+        <h2 id="search-h">Search open roles</h2>
+        <button type="button" id="clear-filters" class="btn-ghost btn-sm" hidden>Clear filters</button>
+      </div>
+
+      <search aria-label="Filter open roles">
+        <form id="search-form" class="filters" role="search">
+          <div class="field field-query">
+            <label for="q">Keywords</label>
+            <input id="q" name="query" type="search" placeholder="Role, team, city, or company (e.g. data engineer, London)" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country"><option value="">Any country</option></select>
+          </div>
+
+          <div class="field">
+            <label for="sector">Sector</label>
+            <select id="sector" name="sector"><option value="">Any sector</option></select>
+          </div>
+
+          <div class="field">
+            <label for="company">Company</label>
+            <select id="company" name="company"><option value="">Any company</option></select>
+          </div>
+
+          <div class="field-check">
+            <input id="remote" name="remote" type="checkbox">
+            <label for="remote"><span>Remote only</span></label>
+          </div>
+
+          <div class="field field-submit">
+            <button type="submit" class="btn-primary">Search</button>
+          </div>
+        </form>
+      </search>
+
+      <div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div>
+
+      <div class="results-bar">
+        <p id="result-summary" class="summary" aria-live="polite"></p>
+        <div class="sort-control">
+          <label for="sort">Sort</label>
+          <select id="sort" name="sort">
+            <option value="relevance">Best match</option>
+            <option value="newest">Newest first</option>
+            <option value="company">Company (A–Z)</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <ol id="results" class="results" role="list"></ol>
+
+      <div id="load-more-wrap" class="load-more-wrap" hidden>
+        <button type="button" id="load-more" class="btn-outline">Show more roles</button>
+      </div>
+    </section>
+
+    <aside class="shortlist-rail" aria-labelledby="shortlist-h">
+      <section id="shortlist" class="panel shortlist-panel" aria-labelledby="shortlist-h">
+        <div class="section-head">
+          <h2 id="shortlist-h">Your shortlist</h2>
+          <span id="shortlist-count" class="count-pill">0 / 30</span>
+        </div>
+
+        <p class="muted shortlist-intro" id="shortlist-empty">Save roles while you browse to compare them and open their apply links later. Your list stays in this browser.</p>
+        <p id="shortlist-storage-note" class="storage-note" hidden>Browser storage is blocked, so this shortlist lasts for this visit only.</p>
+
+        <div id="shortlist-actions" class="shortlist-actions" hidden>
+          <button type="button" id="copy-shortlist" class="btn-outline btn-sm">Copy links</button>
+          <button type="button" id="clear-shortlist" class="btn-ghost btn-sm">Clear all</button>
+          <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <ol id="shortlist-items" class="results shortlist-list" role="list"></ol>
+      </section>
+    </aside>
+  </div>
+
+  <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-head">
+      <div>
+        <h2 id="assistant-heading">Ask Hiring Radar</h2>
+        <p class="assistant-intro">Ask in plain words who is hiring for what, compare companies and teams, or save roles to your shortlist. Two browser agents run on your own AI provider key; other agentic websites can query this site's public data too.</p>
+      </div>
+      <p id="assistant-status" class="assistant-status" data-state="loading" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    </div>
+
+    <div id="assistant-prompts" class="assistant-prompts" aria-label="Example questions">
+      <span class="prompts-label">Try asking:</span>
+      <button type="button" class="prompt-chip" data-prompt="Which companies are hiring data engineers in London?">Data engineers in London</button>
+      <button type="button" class="prompt-chip" data-prompt="Compare hiring at Monzo, N26 and Tide: who has the most open roles, and in which teams?">Compare Monzo, N26 &amp; Tide</button>
+      <button type="button" class="prompt-chip" data-prompt="Show remote product design roles on the page and save the newest one to my shortlist.">Remote product design</button>
+      <button type="button" class="prompt-chip" data-prompt="Which AI companies are hiring most in Germany right now?">AI hiring in Germany</button>
+    </div>
+
+    <p class="assistant-note">Your messages and this page's public role data go to the LLM provider you choose in AI model settings below.</p>
+
     <div id="agent-app">
       <div data-ns-slot="header"></div>
       <div class="assistant-panels">
@@ -33,35 +152,34 @@
     </div>
   </section>
 
-  <section id="search" aria-labelledby="search-h">
-    <h2 id="search-h">Search open roles</h2>
-    <form id="search-form" class="filters">
-      <label>Keywords <input id="q" name="query" type="search" placeholder="e.g. data engineer, product designer" maxlength="80"></label>
-      <label>Country <select id="country" name="country"><option value="">Any</option></select></label>
-      <label>Sector <select id="sector" name="sector"><option value="">Any</option></select></label>
-      <label>Company <select id="company" name="company"><option value="">Any</option></select></label>
-      <label class="check"><input id="remote" name="remote" type="checkbox"> Remote only</label>
-      <button type="submit">Search</button>
-    </form>
-    <p id="result-summary" class="summary" aria-live="polite"></p>
-    <ol id="results" class="results"></ol>
+  <section id="companies" class="panel companies-panel" aria-labelledby="companies-h">
+    <div class="section-head companies-head">
+      <div>
+        <h2 id="companies-h">Companies</h2>
+        <p class="muted section-sub">Select any company to filter open roles above, or sort by role count.</p>
+      </div>
+      <div id="company-sectors" class="sector-pills" role="group" aria-label="Filter companies by sector"></div>
+    </div>
+
+    <p id="companies-status" class="visually-hidden" role="status"></p>
+
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="companies-caption">
+      <table id="companies-table" class="companies">
+        <caption id="companies-caption" class="visually-hidden">European tech companies tracked in Hiring Radar Europe, with sector, open role counts, and busiest teams</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="companies-table" command="--sort" aria-description="Sortable">Company</button></th>
+            <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="companies-table" command="--sort" aria-description="Sortable">Sector</button></th>
+            <th scope="col" class="num" data-type="number" aria-sort="descending"><button type="button" class="sort-btn sort-btn-num" commandfor="companies-table" command="--sort" aria-description="Sortable">Open roles</button></th>
+            <th scope="col">Busiest teams</th>
+          </tr>
+        </thead>
+        <tbody id="company-rows"></tbody>
+      </table>
+    </div>
   </section>
 
-  <section id="shortlist" aria-labelledby="shortlist-h">
-    <h2 id="shortlist-h">Your shortlist</h2>
-    <p class="muted" id="shortlist-empty">Save roles here to compare them. The list stays in this browser.</p>
-    <ol id="shortlist-items" class="results"></ol>
-  </section>
-
-  <section id="companies" aria-labelledby="companies-h">
-    <h2 id="companies-h">Companies</h2>
-    <table class="companies">
-      <thead><tr><th>Company</th><th>Sector</th><th class="num">Open roles in Europe</th><th>Busiest teams</th></tr></thead>
-      <tbody id="company-rows"></tbody>
-    </table>
-  </section>
-
-  <section id="about" aria-labelledby="about-h">
+  <section id="about" class="about-band" aria-labelledby="about-h">
     <h2 id="about-h">About the data</h2>
     <p id="about-text">Roles come from each company's public job board (Greenhouse, Lever or Ashby) and include only locations in Europe. Apply on the company's own page: Hiring Radar does not take applications. The snapshot is refreshed by re-running the build script, so a role may have closed since the snapshot date.</p>
   </section>

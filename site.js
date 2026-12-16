@@ -44,19 +44,63 @@ export class AssistantMount {
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
-      const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
-      if (!needsKey) {
-        AssistantMount.greet();
-      }
+      const syncStatus = () => {
+        const needsKey = AssistantMount.needsKey(booted.engine);
+        status.dataset.state = needsKey ? "needs-key" : "ready";
+        status.textContent = needsKey
+          ? "Connect an AI provider key in AI model settings below to start chatting."
+          : "Assistant ready — connected to this page.";
+        if (!needsKey) {
+          AssistantMount.greet();
+        }
+      };
+      syncStatus();
+      AssistantMount.watchStatus(syncStatus);
+      AssistantMount.bindPromptChips();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
+      status.dataset.state = "error";
       status.textContent = "The assistant could not load. You can still use the page directly.";
       console.error("Assistant startup failed", error);
       return null;
+    }
+  }
+
+  /**
+   * Re-sync the status badge when the visitor saves or changes their AI provider key.
+   */
+  static watchStatus(onUpdate) {
+    if (typeof MutationObserver === "undefined") return;
+    const badge = document.querySelector("#agent-app .ns-llmbadge");
+    if (!badge) return;
+    const observer = new MutationObserver(() => onUpdate());
+    observer.observe(badge, { childList: true, characterData: true, attributes: true, subtree: true });
+  }
+
+  /**
+   * Wire example prompt chips to populate and focus the chat input (or open settings if
+   * the visitor still needs to connect a provider key).
+   */
+  static bindPromptChips() {
+    const container = document.getElementById("assistant-prompts");
+    if (!container || typeof container.querySelectorAll !== "function") return;
+    for (const chip of container.querySelectorAll("button[data-prompt]")) {
+      chip.addEventListener("click", () => {
+        const prompt = chip.getAttribute("data-prompt");
+        const input = document.querySelector("#ns-input");
+        if (input && !input.disabled) {
+          input.value = prompt;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+          return;
+        }
+        const settings = document.querySelector("#agent-app .ns-settings");
+        if (settings) {
+          settings.open = true;
+          settings.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        }
+      });
     }
   }
 
