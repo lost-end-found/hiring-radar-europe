@@ -48,13 +48,17 @@ export class AssistantMount {
         const needsKey = AssistantMount.needsKey(booted.engine);
         status.dataset.state = needsKey ? "needs-key" : "ready";
         status.textContent = needsKey
-          ? "Connect an AI provider key in AI model settings below to start chatting."
+          ? "Connect an AI provider in AI model settings, under the chat, to start."
           : "Assistant ready — connected to this page.";
         if (!needsKey) {
           AssistantMount.greet();
         }
       };
       syncStatus();
+      // The runtime opens its settings form when no key is saved. Fold it once at load, so the
+      // chat and the role search both fit near the first screen; the chat says where it is.
+      const settings = document.querySelector("#agent-app .ns-settings");
+      if (settings) settings.open = false;
       AssistantMount.watchStatus(syncStatus);
       AssistantMount.bindPromptChips();
       return booted.engine;

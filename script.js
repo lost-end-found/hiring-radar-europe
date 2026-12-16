@@ -465,13 +465,27 @@ function render(page) {
   snapEl.textContent = formatDate(DATA.snapshot) || DATA.snapshot;
   snapEl.setAttribute("datetime", DATA.snapshot);
 
-  // Form mirrors the page state, so the assistant's search shows in the form too.
-  byId("q").value = page.filters.query;
-  byId("country").value = page.filters.country;
-  byId("sector").value = page.filters.sector;
-  byId("company").value = page.filters.company;
-  byId("remote").checked = page.filters.remote;
+  // Form mirrors the page state, so the assistant's search shows in the form too. Only a new
+  // search does this: saving a role must leave filter edits the visitor has not run yet alone.
+  const form = byId("search-form");
+  const searched = page.results ? page.results.filters : null;
+  if (form.mirroredSearch !== searched) {
+    form.mirroredSearch = searched;
+    byId("q").value = page.filters.query;
+    byId("country").value = page.filters.country;
+    byId("sector").value = page.filters.sector;
+    byId("company").value = page.filters.company;
+    byId("remote").checked = page.filters.remote;
+    byId("since").value = page.postedSince || "";
+    byId("save-feedback").textContent = "";
+  }
   byId("sort").value = page.sortBy;
+
+  // Rebuilding the lists below drops keyboard focus; note where it was to put it back.
+  const focused = doc.activeElement;
+  const focusedSave = focused && focused.matches?.(".save") ? focused.dataset.id : null;
+  const shortlistButtons = [...byId("shortlist-items").querySelectorAll("button")];
+  const focusedRemove = shortlistButtons.indexOf(focused);
 
   // Active filter chips & Clear button
   const active = activeFilterEntries(page);
@@ -516,11 +530,12 @@ function render(page) {
           class: "save",
           "aria-pressed": saved ? "true" : "false",
           "aria-label": saved ? `Saved ${job.title} at ${job.company}. Click to remove` : `Save ${job.title} at ${job.company}`,
+          "data-id": job.id,
           text: saved ? "Saved ✓" : "Save",
         });
         btn.addEventListener("click", () => {
-          if (page.shortlist.includes(job.id)) page.removeJob(job.id);
-          else page.saveJob(job.id);
+          const done = page.shortlist.includes(job.id) ? page.removeJob(job.id) : page.saveJob(job.id);
+          byId("save-feedback").textContent = done.ok ? "" : done.reason;
         });
         results.append(jobItem(job, btn));
       }
@@ -592,6 +607,12 @@ function render(page) {
         )
       );
     }
+  }
+
+  if (focusedSave) results.querySelector(`.save[data-id="${CSS.escape(focusedSave)}"]`)?.focus({ preventScroll: true });
+  if (focusedRemove >= 0) {
+    const remaining = list.querySelectorAll("button");
+    (remaining[Math.min(focusedRemove, remaining.length - 1)] || byId("shortlist-h")).focus({ preventScroll: true });
   }
 }
 
@@ -736,7 +757,7 @@ function setupPage() {
       sector: doc.getElementById("sector").value,
       company: doc.getElementById("company").value,
       remote: doc.getElementById("remote").checked,
-      postedSince: page.postedSince,
+      postedSince: doc.getElementById("since").value,
     });
   };
 
@@ -746,7 +767,7 @@ function setupPage() {
   });
 
   // Live-update when dropdown filters or remote toggle change (in-page only, no navigation).
-  for (const id of ["country", "sector", "company", "remote"]) {
+  for (const id of ["country", "sector", "company", "remote", "since"]) {
     doc.getElementById(id).addEventListener("change", runFormSearch);
   }
 

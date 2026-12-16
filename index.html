@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link visually-hidden" href="#main-content">Skip to open roles</a>
+<a class="skip-link visually-hidden" href="#search">Skip to open roles</a>
 
 <header class="top">
   <div class="wrap top-inner">
@@ -40,6 +40,35 @@
 </header>
 
 <main id="main-content" class="wrap" tabindex="-1">
+  <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-head">
+      <div>
+        <h2 id="assistant-heading">Ask Hiring Radar</h2>
+        <p class="assistant-intro">Ask in plain words who is hiring for what, compare companies and teams, or save roles to your shortlist. Two browser agents run on your own AI provider key; other agentic websites can query this site's public data too.</p>
+      </div>
+      <p id="assistant-status" class="assistant-status" data-state="loading" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    </div>
+
+    <div id="assistant-prompts" class="assistant-prompts" aria-label="Example questions">
+      <span class="prompts-label">Try asking:</span>
+      <button type="button" class="prompt-chip" data-prompt="Which companies are hiring data engineers in London?">Data engineers in London</button>
+      <button type="button" class="prompt-chip" data-prompt="Compare hiring at Monzo, N26 and Tide: who has the most open roles, and in which teams?">Compare Monzo, N26 &amp; Tide</button>
+      <button type="button" class="prompt-chip" data-prompt="Show remote product design roles on the page and save the newest one to my shortlist.">Remote product design</button>
+      <button type="button" class="prompt-chip" data-prompt="Which AI companies are hiring most in Germany right now?">AI hiring in Germany</button>
+    </div>
+
+    <p class="assistant-note">Your messages and this page's public role data go to the LLM provider you choose in AI model settings below.</p>
+
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
   <div class="workspace">
     <section id="search" class="panel search-panel" aria-labelledby="search-h">
       <div class="section-head">
@@ -69,6 +98,11 @@
             <select id="company" name="company"><option value="">Any company</option></select>
           </div>
 
+          <div class="field">
+            <label for="since">Posted since</label>
+            <input id="since" name="postedSince" type="date">
+          </div>
+
           <div class="field-check">
             <input id="remote" name="remote" type="checkbox">
             <label for="remote"><span>Remote only</span></label>
@@ -95,6 +129,7 @@
         </div>
       </div>
 
+      <p id="save-feedback" class="save-feedback" role="alert"></p>
       <ol id="results" class="results" role="list"></ol>
 
       <div id="load-more-wrap" class="load-more-wrap" hidden>
@@ -105,7 +140,7 @@
     <aside class="shortlist-rail" aria-labelledby="shortlist-h">
       <section id="shortlist" class="panel shortlist-panel" aria-labelledby="shortlist-h">
         <div class="section-head">
-          <h2 id="shortlist-h">Your shortlist</h2>
+          <h2 id="shortlist-h" tabindex="-1">Your shortlist</h2>
           <span id="shortlist-count" class="count-pill">0 / 30</span>
         </div>
 
@@ -122,35 +157,6 @@
       </section>
     </aside>
   </div>
-
-  <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
-    <div class="assistant-head">
-      <div>
-        <h2 id="assistant-heading">Ask Hiring Radar</h2>
-        <p class="assistant-intro">Ask in plain words who is hiring for what, compare companies and teams, or save roles to your shortlist. Two browser agents run on your own AI provider key; other agentic websites can query this site's public data too.</p>
-      </div>
-      <p id="assistant-status" class="assistant-status" data-state="loading" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-    </div>
-
-    <div id="assistant-prompts" class="assistant-prompts" aria-label="Example questions">
-      <span class="prompts-label">Try asking:</span>
-      <button type="button" class="prompt-chip" data-prompt="Which companies are hiring data engineers in London?">Data engineers in London</button>
-      <button type="button" class="prompt-chip" data-prompt="Compare hiring at Monzo, N26 and Tide: who has the most open roles, and in which teams?">Compare Monzo, N26 &amp; Tide</button>
-      <button type="button" class="prompt-chip" data-prompt="Show remote product design roles on the page and save the newest one to my shortlist.">Remote product design</button>
-      <button type="button" class="prompt-chip" data-prompt="Which AI companies are hiring most in Germany right now?">AI hiring in Germany</button>
-    </div>
-
-    <p class="assistant-note">Your messages and this page's public role data go to the LLM provider you choose in AI model settings below.</p>
-
-    <div id="agent-app">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels">
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-      </div>
-      <div data-ns-slot="settings"></div>
-    </div>
-  </section>
 
   <section id="companies" class="panel companies-panel" aria-labelledby="companies-h">
     <div class="section-head companies-head">
