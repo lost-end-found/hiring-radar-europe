@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "hiring_radar"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring Radar Europe: who is hiring in European tech</title>
+<meta name="description" content="Search open roles at European tech companies, straight from their public job boards.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="dot"></span>Hiring Radar <span class="muted">Europe</span></a>
+    <p class="lead">Who is hiring in European tech, straight from <span id="company-count">36</span> companies' own job boards.</p>
+    <p class="snapshot" id="snapshot-note">Snapshot of <span id="job-count">0</span> open roles, taken <span id="snapshot-date">-</span>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Hiring Radar</h2>
+    <p>Ask in plain words who is hiring for what, and where. The assistant searches the roles, compares companies and teams, and can save roles to your shortlist. Other agentic websites can ask it too.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section id="search" aria-labelledby="search-h">
+    <h2 id="search-h">Search open roles</h2>
+    <form id="search-form" class="filters">
+      <label>Keywords <input id="q" name="query" type="search" placeholder="e.g. data engineer, product designer" maxlength="80"></label>
+      <label>Country <select id="country" name="country"><option value="">Any</option></select></label>
+      <label>Sector <select id="sector" name="sector"><option value="">Any</option></select></label>
+      <label>Company <select id="company" name="company"><option value="">Any</option></select></label>
+      <label class="check"><input id="remote" name="remote" type="checkbox"> Remote only</label>
+      <button type="submit">Search</button>
+    </form>
+    <p id="result-summary" class="summary" aria-live="polite"></p>
+    <ol id="results" class="results"></ol>
+  </section>
+
+  <section id="shortlist" aria-labelledby="shortlist-h">
+    <h2 id="shortlist-h">Your shortlist</h2>
+    <p class="muted" id="shortlist-empty">Save roles here to compare them. The list stays in this browser.</p>
+    <ol id="shortlist-items" class="results"></ol>
+  </section>
+
+  <section id="companies" aria-labelledby="companies-h">
+    <h2 id="companies-h">Companies</h2>
+    <table class="companies">
+      <thead><tr><th>Company</th><th>Sector</th><th class="num">Open roles in Europe</th><th>Busiest teams</th></tr></thead>
+      <tbody id="company-rows"></tbody>
+    </table>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About the data</h2>
+    <p id="about-text">Roles come from each company's public job board (Greenhouse, Lever or Ashby) and include only locations in Europe. Apply on the company's own page: Hiring Radar does not take applications. The snapshot is refreshed by re-running the build script, so a role may have closed since the snapshot date.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Open source, MIT licence. Not affiliated with any company listed.</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

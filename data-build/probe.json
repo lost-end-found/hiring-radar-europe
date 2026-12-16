@@ -1,0 +1,275 @@
+[
+ {
+  "p": "greenhouse",
+  "slug": "monzo",
+  "name": "Monzo",
+  "n": 60,
+  "eu": 60
+ },
+ {
+  "p": "greenhouse",
+  "slug": "gocardless",
+  "name": "GoCardless",
+  "n": 27,
+  "eu": 18
+ },
+ {
+  "p": "greenhouse",
+  "slug": "intercom",
+  "name": "Fin",
+  "n": 151,
+  "eu": 88
+ },
+ {
+  "p": "greenhouse",
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "n": 554,
+  "eu": 0
+ },
+ {
+  "p": "greenhouse",
+  "slug": "datadog",
+  "name": "Datadog",
+  "n": 400,
+  "eu": 80
+ },
+ {
+  "p": "greenhouse",
+  "slug": "stripe",
+  "name": "Stripe",
+  "n": 736,
+  "eu": 156
+ },
+ {
+  "p": "greenhouse",
+  "slug": "n26",
+  "name": "N26",
+  "n": 26,
+  "eu": 26
+ },
+ {
+  "p": "greenhouse",
+  "slug": "contentful",
+  "name": "Contentful",
+  "n": 47,
+  "eu": 18
+ },
+ {
+  "p": "greenhouse",
+  "slug": "gitlab",
+  "name": "GitLab",
+  "n": 235,
+  "eu": 65
+ },
+ {
+  "p": "greenhouse",
+  "slug": "deliveroo",
+  "name": "Deliveroo ",
+  "n": 186,
+  "eu": 149
+ },
+ {
+  "p": "greenhouse",
+  "slug": "wise",
+  "name": "Wise Worksite Field Sales ",
+  "n": 18,
+  "eu": 0
+ },
+ {
+  "p": "greenhouse",
+  "slug": "typeform",
+  "name": "Typeform",
+  "n": 6,
+  "eu": 4
+ },
+ {
+  "p": "greenhouse",
+  "slug": "hellofresh",
+  "name": "HelloFresh",
+  "n": 347,
+  "eu": 141
+ },
+ {
+  "p": "greenhouse",
+  "slug": "tide",
+  "name": "Careers at Tide",
+  "n": 88,
+  "eu": 29
+ },
+ {
+  "p": "greenhouse",
+  "slug": "duolingo",
+  "name": "Duolingo",
+  "n": 60,
+  "eu": 1
+ },
+ {
+  "p": "greenhouse",
+  "slug": "sumup",
+  "name": "SumUp",
+  "n": 335,
+  "eu": 271
+ },
+ {
+  "p": "greenhouse",
+  "slug": "trustpilot",
+  "name": "Trustpilot ",
+  "n": 52,
+  "eu": 45
+ },
+ {
+  "p": "greenhouse",
+  "slug": "celonis",
+  "name": "Celonis",
+  "n": 247,
+  "eu": 152
+ },
+ {
+  "p": "greenhouse",
+  "slug": "adyen",
+  "name": "Adyen",
+  "n": 233,
+  "eu": 94
+ },
+ {
+  "p": "greenhouse",
+  "slug": "elastic",
+  "name": "Elastic",
+  "n": 300,
+  "eu": 117
+ },
+ {
+  "p": "greenhouse",
+  "slug": "mongodb",
+  "name": "MongoDB",
+  "n": 449,
+  "eu": 110
+ },
+ {
+  "p": "lever",
+  "slug": "palantir",
+  "name": "palantir",
+  "n": 312,
+  "eu": 49
+ },
+ {
+  "p": "lever",
+  "slug": "swile",
+  "name": "swile",
+  "n": 20,
+  "eu": 12
+ },
+ {
+  "p": "ashby",
+  "slug": "ramp",
+  "name": "ramp",
+  "n": 185,
+  "eu": 10
+ },
+ {
+  "p": "ashby",
+  "slug": "elevenlabs",
+  "name": "elevenlabs",
+  "n": 90,
+  "eu": 33
+ },
+ {
+  "p": "ashby",
+  "slug": "synthesia",
+  "name": "synthesia",
+  "n": 17,
+  "eu": 11
+ },
+ {
+  "p": "ashby",
+  "slug": "posthog",
+  "name": "posthog",
+  "n": 11,
+  "eu": 2
+ },
+ {
+  "p": "ashby",
+  "slug": "multiverse",
+  "name": "multiverse",
+  "n": 19,
+  "eu": 19
+ },
+ {
+  "p": "ashby",
+  "slug": "lovable",
+  "name": "lovable",
+  "n": 79,
+  "eu": 63
+ },
+ {
+  "p": "ashby",
+  "slug": "granola",
+  "name": "granola",
+  "n": 24,
+  "eu": 15
+ },
+ {
+  "p": "ashby",
+  "slug": "linear",
+  "name": "linear",
+  "n": 31,
+  "eu": 9
+ },
+ {
+  "p": "ashby",
+  "slug": "incident",
+  "name": "incident",
+  "n": 30,
+  "eu": 13
+ },
+ {
+  "p": "ashby",
+  "slug": "supabase",
+  "name": "supabase",
+  "n": 82,
+  "eu": 7
+ },
+ {
+  "p": "ashby",
+  "slug": "deepl",
+  "name": "deepl",
+  "n": 6,
+  "eu": 5
+ },
+ {
+  "p": "ashby",
+  "slug": "helsing",
+  "name": "helsing",
+  "n": 158,
+  "eu": 138
+ },
+ {
+  "p": "ashby",
+  "slug": "photoroom",
+  "name": "photoroom",
+  "n": 8,
+  "eu": 8
+ },
+ {
+  "p": "ashby",
+  "slug": "attio",
+  "name": "attio",
+  "n": 24,
+  "eu": 15
+ },
+ {
+  "p": "ashby",
+  "slug": "causal",
+  "name": "causal",
+  "n": 21,
+  "eu": 0
+ },
+ {
+  "p": "ashby",
+  "slug": "wayve",
+  "name": "wayve",
+  "n": 141,
+  "eu": 47
+ }
+]

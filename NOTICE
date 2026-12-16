@@ -1,0 +1,16 @@
+Hiring Radar Europe
+
+The site's own code (index.html, script.js, site-actions.js, bridge/bridge-actions.js,
+hiring_radar.hocon, styles.css, data-build/build-data.mjs, tests/hiring_radar.test.mjs)
+is under the MIT licence in LICENSE.
+
+These parts come from the Cognizant AI Lab agentic-web project
+(https://github.com/cognizant-ai-labs/agentic-web) under the Apache License 2.0
+(runtime/LICENSE.txt):
+- runtime/ (the browser runtime, unchanged)
+- scripts/serve_site.mjs, site.js, the assistant styles in styles.css,
+  bridge/action-bridge.html, tests/agentified.test.mjs and the tests/stub_*.mjs and
+  tests/scripted_model.mjs helpers, adapted from the agentify-website skill's templates.
+
+data-build/providers.js reads each company's public job-board API (Greenhouse, Lever,
+Ashby). Job data belongs to the companies that published it.

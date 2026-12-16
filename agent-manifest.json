@@ -1,0 +1,84 @@
+{
+  "brand": "Hiring Radar Europe Assistant",
+  "networks": [
+    {
+      "name": "hiring_radar",
+      "front_man": "hiring_radar",
+      "hocon": "./hiring_radar.network.json",
+      "description": "Ask who is hiring in European tech: search open roles, compare companies and teams, and keep a shortlist.",
+      "tags": [
+        "agentified-website",
+        "jobs",
+        "hiring",
+        "europe"
+      ],
+      "sample_queries": [
+        "Which companies are hiring data engineers in London?",
+        "Compare hiring at Monzo, N26 and Tide: who has the most open roles, and in which teams?",
+        "Show remote product design roles on the page and save the newest one to my shortlist.",
+        "Which AI companies are hiring most in Germany right now?",
+        "Can you apply to the Stripe role for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner sites. Other sites may call its network and its shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hiring_radar",
+    "front_man": "hiring_radar",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f7a5a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hiring_radar",
+        "front_man": "hiring_radar",
+        "aliases": [
+          "hiring_radar"
+        ],
+        "url": "hiring_radar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "search_jobs",
+      "company_profile",
+      "hiring_stats",
+      "show_search",
+      "save_job",
+      "remove_job"
+    ]
+  }
+}
