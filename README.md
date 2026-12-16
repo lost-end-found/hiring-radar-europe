@@ -28,7 +28,9 @@ It holds a snapshot of 2,132 open roles at 36 European tech companies, taken str
 | Interface for other agents | [`bridge/`](bridge/): other sites run `https://<host>/hiring_radar` and get the shared reads |
 | Optional LLM and key settings | The assistant's AI model settings panel (bring your own key) |
 
-Network URL once hosted: `https://<host>/hiring_radar`.
+Live site: https://lost-end-found.github.io/hiring-radar-europe/
+
+Network URL for other agentic sites: `https://lost-end-found.github.io/hiring-radar-europe/hiring_radar`.
 
 ## Run it locally
 
