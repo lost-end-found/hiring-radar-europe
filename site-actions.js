@@ -142,7 +142,7 @@ class SiteActions {
 
   static removeJobAction() {
     return {
-      name: "remove_job",
+      name: "unsave_job",
       description: "Remove one role from the visitor's shortlist, with a role id from the shortlist in website_get_site_state. Call it only when the visitor asks. Returns the shortlist and its new version, or ok false with a reason.",
       effect: "write",
       inputSchema: {

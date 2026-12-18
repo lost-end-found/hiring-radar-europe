@@ -41,13 +41,13 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help job seekers, recruiters and sales teams find open roles at European tech companies (fintech, AI, software, consumer and education), see which companies and teams are hiring, and keep a shortlist of roles.\n{grounding_rules}\nHow to work:\n- To find roles, call website_search_jobs. Give each role's title, company, location, posted date and apply link.\n- For comparisons, rankings, team or country breakdowns, or one company's hiring picture, ask market_analyst, with the companies, countries, sector and kind of role the visitor gave.\n- When the visitor asks to see results on the page, call website_show_search. When they ask to save or remove a role, call website_save_job or website_remove_job with the role id from a result.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help job seekers, recruiters and sales teams find open roles at European tech companies (fintech, AI, software, consumer and education), see which companies and teams are hiring, and keep a shortlist of roles.\n{grounding_rules}\nHow to work:\n- To find roles, call website_search_jobs. Give each role's title, company, location, posted date and apply link.\n- For comparisons, rankings, team or country breakdowns, or one company's hiring picture, ask market_analyst, with the companies, countries, sector and kind of role the visitor gave.\n- When the visitor asks to see results on the page, call website_show_search. When they ask to save or remove a role, call website_save_job or website_unsave_job with the role id from a result.\n{cruse_rules}\n",
       "tools": [
         "website_get_site_state",
         "website_search_jobs",
         "website_show_search",
         "website_save_job",
-        "website_remove_job",
+        "website_unsave_job",
         "market_analyst"
       ]
     },
@@ -92,8 +92,8 @@
       "toolbox": "website_save_job"
     },
     {
-      "name": "website_remove_job",
-      "toolbox": "website_remove_job"
+      "name": "website_unsave_job",
+      "toolbox": "website_unsave_job"
     },
     {
       "name": "website_hiring_stats",

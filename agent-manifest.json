@@ -78,7 +78,7 @@
       "hiring_stats",
       "show_search",
       "save_job",
-      "remove_job"
+      "unsave_job"
     ]
   }
 }

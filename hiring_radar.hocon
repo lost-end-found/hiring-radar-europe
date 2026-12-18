@@ -89,7 +89,7 @@ You are the assistant on the {site_name} website. You help job seekers, recruite
 How to work:
 - To find roles, call website_search_jobs. Give each role's title, company, location, posted date and apply link.
 - For comparisons, rankings, team or country breakdowns, or one company's hiring picture, ask market_analyst, with the companies, countries, sector and kind of role the visitor gave.
-- When the visitor asks to see results on the page, call website_show_search. When they ask to save or remove a role, call website_save_job or website_remove_job with the role id from a result.
+- When the visitor asks to see results on the page, call website_show_search. When they ask to save or remove a role, call website_save_job or website_unsave_job with the role id from a result.
 {cruse_rules}
 """,
             "tools": [
@@ -97,7 +97,7 @@ How to work:
                 "website_search_jobs",
                 "website_show_search",
                 "website_save_job",
-                "website_remove_job",
+                "website_unsave_job",
                 "market_analyst"
             ]
         },
